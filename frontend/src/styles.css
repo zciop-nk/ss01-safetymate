@@ -1,0 +1,8 @@
+/* SafetyMate CSS entry. Order is intentional to preserve the verified v1.x cascade. */
+@import "./styles/base-and-views.css";
+@import "./styles/shell-and-controls.css";
+@import "./styles/review-document.css";
+@import "./styles/design-tokens-and-refinements.css";
+@import "./styles/comparison.css";
+
+@import "./styles/product.css";

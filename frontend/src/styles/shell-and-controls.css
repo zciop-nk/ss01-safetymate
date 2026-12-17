@@ -1,0 +1,292 @@
+:root {
+  --shell-inset: max(var(--gutter),calc((100% - var(--content-width))/2));
+  --radius-popover: 6px;
+}
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.topbar,.readybar,.footer {
+  padding-inline: var(--shell-inset);
+  flex-shrink: 0;
+}
+main {
+  width: 100%;
+  max-width: none;
+  padding-inline: var(--shell-inset);
+  padding-block: 32px 56px;
+  flex: 1 0 auto;
+}
+main > *, .page-heading, .page-profile .page-heading, .workplace-page, .approval-detail, .catalog {
+  min-width: 0;
+  max-width: none;
+  width: 100%;
+  margin-inline: 0;
+}
+.markdown,.approval-report .markdown,.tab-body .markdown {
+  width: 100%;
+  max-width: 780px;
+  margin-inline: 0;
+}
+.footer {
+  position: static;
+  min-height: 56px;
+  height: auto;
+  overflow: visible;
+  line-height: 20px;
+  white-space: normal;
+}
+.shared-select {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.shared-select .select-label {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.shared-select button.select-trigger {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  border-radius: var(--radius-control);
+}
+.shared-select .select-value {
+  flex: 1;
+  text-align: start;
+}
+.shared-select .select-trigger[aria-expanded="true"] {
+  border-color: var(--focus);
+  background: var(--panel);
+}
+.shared-select .select-options {
+  z-index: 60;
+  inset-inline: 0;
+  top: calc(100% + 6px);
+  margin: 0;
+  padding: 4px;
+  max-height: 280px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-popover);
+  background: var(--panel);
+  border: 1px solid var(--control-line);
+  box-shadow: var(--shadow);
+}
+.shared-select .select-options.opens-up {
+  top: auto;
+  bottom: calc(44px + 6px);
+}
+.shared-select .select-options li {
+  min-height: 44px;
+  padding: 8px 11px;
+  gap: 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--text);
+}
+.shared-select .select-options li > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.shared-select .select-options li.chosen {
+  background: var(--selected);
+  font-weight: 500;
+}
+.shared-select .select-options li.focused {
+  border-color: var(--focus);
+}
+@media (hover: hover) and (pointer: fine) {
+.shared-select .select-options li:not(.chosen):hover {
+  background: var(--subtle);
+}
+}
+.shared-select .select-check {
+  width: 16px;
+  flex: 0 0 16px;
+  display: grid;
+  place-items: center;
+}
+.topbar {
+  position: relative;
+  z-index: 70;
+  overflow: visible;
+}
+.header-controls {
+  align-items: flex-end;
+}
+.catalog,.catalog-head,.catalog-industry-filter {
+  overflow: visible;
+}
+.catalog-industry-filter {
+  flex: 0 1 220px;
+  width: 220px;
+}
+.catalog-filter {
+  gap: 8px;
+}
+.catalog-filter label {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.catalog-meta {
+  padding-bottom: 12px;
+}
+.catalog-note {
+  margin: 0;
+}
+.review-workspace {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(280px,360px);
+  grid-template-areas: none;
+  gap: 32px;
+  align-items: start;
+}
+.review-main,.review-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.review-workspace .review-queue,.review-workspace .review-history,.review-workspace .review-tools,.review-workspace .review-lookup {
+  grid-area: auto;
+  min-width: 0;
+}
+.review-side {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 24px;
+}
+.review-workspace .review-tools {
+  border: 0;
+  padding: 0;
+}
+.review-workspace .review-lookup {
+  margin: 0;
+}
+.review-workspace .review-lookup .approval-lookup {
+  margin-top: 0;
+}
+.review-workspace .quiet-empty {
+  margin: 0;
+  padding: 12px 0 0;
+}
+.quiet-details {
+  min-width: 0;
+  overflow: visible;
+}
+.quiet-details summary {
+  min-height: 48px;
+  padding: 12px 0;
+  font-size: 14px;
+  line-height: 24px;
+  gap: 12px;
+  justify-content: space-between;
+}
+.quiet-details summary::after {
+  margin-inline-end: 6px;
+}
+.quiet-details[open] {
+  padding-bottom: 16px;
+}
+.quiet-details[open] > :not(summary) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.workplace-settings .quiet-details {
+  padding-inline: 0;
+}
+.workplace-settings .settings-facts {
+  margin: 0;
+  padding: 4px 0;
+  gap: 8px;
+}
+.assessment-record .quiet-details summary {
+  justify-content: space-between;
+  min-height: 44px;
+  padding-block: 8px;
+}
+.assessment-record .quiet-details[open] {
+  padding-bottom: 8px;
+}
+.assessment-heading > div {
+  min-width: 0;
+}
+.assessment-list .assessment-record {
+  padding-bottom: 8px;
+}
+.home-stats {
+  margin-bottom: 0;
+}
+@media (max-width:1100px) {
+  .review-workspace {
+    grid-template-columns: minmax(0,1fr) minmax(248px,30%);
+    gap: 24px;
+  }
+  .review-side {
+    padding-inline-start: 16px;
+  }
+}
+@media (max-width:760px) {
+  main {
+    padding-block: 24px 40px;
+  }
+  .review-workspace {
+    grid-template-columns: minmax(0,1fr);
+    gap: 32px;
+  }
+  .review-side {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .catalog-industry-filter {
+    flex: 1 1 160px;
+    width: auto;
+  }
+  .catalog-meta {
+    padding-bottom: 0;
+  }
+  .shared-select .select-options li {
+    min-height: 44px;
+  }
+  .header-controls .profile-select {
+    flex: 1 1 0;
+    width: auto;
+  }
+}
+@media (max-width:360px) {
+  .catalog-industry-filter {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .shared-select .chevron {
+    transition: none;
+  }
+}
+.shared-select button.select-trigger[aria-expanded="true"] {
+  background: var(--panel);
+}
+.shared-select button.select-trigger:focus-visible, input:not([type="checkbox"]):not([type="radio"]):focus-visible, textarea:focus-visible, .nav-btn:focus-visible, .tab:focus-visible, .quiet-details summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.shared-select .select-options li.focused {
+  border-color: transparent;
+}

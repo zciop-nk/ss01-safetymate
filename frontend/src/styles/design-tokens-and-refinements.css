@@ -1,0 +1,506 @@
+:root {
+  --radius-panel: 4px;
+  --radius-control: 4px;
+  --radius-popover: 4px;
+  --content-width: 1240px;
+  --gutter: 32px;
+  --type-page: 26px;
+  --type-section: 18px;
+  --type-body: 15px;
+  --type-ui: 14px;
+  --type-caption: 13px;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+a:focus-visible {
+  outline-offset: 2px;
+}
+button, .button {
+  font-weight: 500;
+}
+.topbar {
+  gap: 24px;
+}
+.nav {
+  gap: 8px;
+}
+.nav-btn {
+  font-size: 15px;
+}
+.page-heading h2 {
+  font-size: var(--type-page);
+  line-height: 36px;
+  font-weight: 600;
+}
+.page-heading p {
+  max-width: 70ch;
+}
+.page-heading {
+  margin-bottom: 28px;
+}
+.section-heading h3 {
+  font-size: var(--type-section);
+  line-height: 28px;
+  font-weight: 600;
+}
+.shared-select .select-options {
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 24px #0002;
+}
+.shared-select .select-options li.hovered:not(.chosen) {
+  background: var(--subtle);
+}
+.shared-select .select-options li.focused {
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+.shared-select button.select-trigger[aria-expanded="true"] {
+  border-color: var(--text);
+}
+.shared-select button.select-trigger:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.readybar summary {
+  min-height: 36px;
+}
+.footer {
+  padding-block: 16px;
+}
+.detail-toolbar {
+  margin-bottom: 16px;
+}
+.run-summary.card {
+  background: transparent;
+  border: 0;
+  padding: 0 0 16px;
+}
+.run-summary h2 {
+  font-size: 26px;
+  line-height: 36px;
+  max-width: 80ch;
+}
+.run-summary .state-msg {
+  padding: 12px 16px;
+  margin-block: 12px;
+  border-radius: 0;
+}
+.decision-reading {
+  padding: 12px 0 0;
+  max-width: 80ch;
+}
+.decision-reading h3 {
+  font-size: 14px;
+  font-weight: 550;
+  margin: 0 0 4px;
+}
+.decision-reading .decision-summary {
+  font-size: 15px;
+  line-height: 25px;
+  font-weight: 400;
+}
+.run-summary .execution-meta {
+  margin-top: 8px;
+}
+.run-summary .stream-status {
+  margin: 4px 0 0;
+}
+.event-original.card {
+  margin: 0 0 20px;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-block: 1px solid var(--line);
+  border-radius: 0;
+}
+.event-original summary {
+  min-height: 44px;
+  align-content: center;
+  padding: 8px 0;
+}
+.event-original[open] dl {
+  padding-bottom: 16px;
+}
+.tabs {
+  gap: 8px;
+  flex-wrap: wrap;
+  overflow: visible;
+  margin-bottom: 16px;
+}
+.tab {
+  min-height: 44px;
+  white-space: normal;
+}
+.desk-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  font-size: 14px;
+}
+.desk-route b {
+  font-weight: 500;
+  color: var(--muted);
+  margin-inline-end: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.run-review-desk {
+  gap: 24px;
+}
+.review-document-toolbar {
+  margin-bottom: 12px;
+}
+.review-document-toolbar h3,.review-send h3 {
+  font-size: 18px;
+  line-height: 28px;
+}
+.review-desk-grid {
+  grid-template-columns: minmax(0,1.6fr) minmax(300px,1fr);
+  gap: 24px;
+}
+.review-paper {
+  padding: 28px 32px;
+}
+.review-paper .markdown {
+  font-size: 15px;
+  line-height: 27px;
+}
+.review-paper .markdown h1 {
+  font-size: 22px;
+  line-height: 32px;
+  font-weight: 600;
+}
+.review-paper .markdown h2 {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  margin: 28px 0 10px;
+}
+.review-paper .markdown h3 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  margin: 24px 0 8px;
+}
+.review-paper .markdown p {
+  margin-block: 8px 12px;
+}
+.review-paper .markdown li {
+  margin-block: 6px;
+}
+.review-paper .markdown button.inline-citation {
+  font-size: 13px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  min-width: 28px;
+  min-height: 28px;
+  line-height: 22px;
+}
+@media (hover: hover) and (pointer: fine) {
+.review-paper .markdown button.inline-citation:not(:disabled):hover {
+  background: var(--subtle);
+  border-color: var(--control-line);
+}
+}
+.review-paper .markdown button.inline-citation.selected {
+  background: var(--selected);
+  border-color: var(--focus);
+  color: var(--text);
+  text-decoration: none;
+}
+.review-source {
+  top: 20px;
+  max-height: calc(100dvh - 40px);
+  padding: 24px;
+  scrollbar-gutter: stable;
+}
+.review-source:focus:not(:focus-visible) {
+  outline: none;
+}
+.source-header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+.source-header h4 {
+  font-size: 18px;
+  line-height: 26px;
+}
+.source-content {
+  padding-top: 16px;
+}
+.source-content h5 {
+  font-size: 16px;
+  line-height: 24px;
+}
+.source-content .source-excerpt {
+  background: transparent;
+  border-inline-start: 2px solid var(--control-line);
+  padding: 0 0 0 16px;
+  font-size: 15px;
+  line-height: 26px;
+  margin: 16px 0;
+}
+.source-content .source-instruction {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+.source-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 16px;
+}
+.source-list li+li {
+  border-top: 1px solid var(--line);
+}
+.source-list button {
+  display: grid;
+  grid-template-columns: 32px minmax(0,1fr) 12px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: start;
+  min-height: 56px;
+  padding: 10px 4px;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  border-radius: 0;
+}
+.source-list button.selected {
+  background: var(--subtle);
+  border: 0;
+  color: var(--text);
+}
+@media (hover: hover) and (pointer: fine) {
+.source-list button:not(:disabled):hover {
+  background: var(--subtle);
+  border: 0;
+  color: var(--text);
+}
+}
+.source-list button strong {
+  display: block;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 22px;
+}
+.source-list button small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.source-number {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.source-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.source-step {
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  font-size: 20px;
+}
+.source-return {
+  font-size: 13px;
+  min-height: 36px;
+  padding: 6px 10px;
+}
+.report-notice {
+  border-inline-start: 2px solid var(--warn);
+  padding: 8px 12px;
+  color: var(--warn);
+  background: var(--warn-bg);
+  margin-bottom: 16px;
+}
+.mobile-source-button {
+  display: none;
+}
+.source-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  max-height: 85dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+  background: var(--panel);
+  color: var(--text);
+  padding: 20px 20px calc(24px + env(safe-area-inset-bottom,0px));
+}
+.source-sheet::backdrop {
+  background: #0006;
+}
+.source-sheet .source-header {
+  position: sticky;
+  top: -20px;
+  z-index: 1;
+  background: var(--panel);
+  padding: 16px 0;
+}
+.decision-area {
+  scroll-margin-top: 16px;
+  min-width: 0;
+}
+.run-review-desk .approval {
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.decision-heading h3 {
+  margin: 8px 0 4px;
+}
+.decision-heading p {
+  margin: 0;
+}
+.send-preview {
+  background: var(--subtle);
+  border: 0;
+  padding: 20px;
+}
+.send-preview .preview {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  max-height: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.approval-actions .row {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.approval-actions .row button:not(.danger) {
+  flex: 0 1 auto;
+  min-width: 200px;
+}
+.approval-actions .row button.danger {
+  flex: 0 1 auto;
+  min-width: 96px;
+}
+.approval-detail.card {
+  padding: 0;
+}
+@media (max-width:1100px) {
+  :root {
+    --gutter: 24px;
+  }
+  .review-desk-grid {
+    gap: 16px;
+  }
+  .review-paper {
+    padding: 24px;
+  }
+  .review-source {
+    padding: 20px;
+  }
+  .topbar {
+    gap: 16px;
+  }
+}
+@media (max-width:900px) {
+  .review-desk-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .mobile-source-button {
+    display: inline-flex;
+  }
+  .review-paper {
+    padding: 24px;
+  }
+  .source-sheet .source-header {
+    flex-wrap: wrap;
+  }
+  .review-document-toolbar .row {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+@media (max-width:760px) {
+  :root {
+    --gutter: 16px;
+  }
+  .topbar {
+    gap: 12px;
+  }
+  .nav {
+    gap: 4px;
+  }
+  .nav-btn {
+    font-size: 14px;
+  }
+  .page-heading h2,.run-summary h2 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  .review-paper {
+    padding: 16px;
+  }
+  .tabs {
+    gap: 4px;
+  }
+  .tab {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .run-review-desk .approval {
+    padding: 16px;
+  }
+  .review-document-toolbar .row .button {
+    width: auto;
+  }
+  .approval-actions .row button:not(.danger) {
+    min-width: 0;
+    flex: 1 1 160px;
+  }
+  .approval-actions .row button.danger {
+    flex: 1 1 96px;
+  }
+  .source-sheet {
+    padding-inline: 16px;
+  }
+  .send-preview {
+    padding: 16px;
+  }
+  .desk-route {
+    align-items: flex-start;
+  }
+  .detail-toolbar {
+    margin-bottom: 12px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (forced-colors:active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+  .review-paper .markdown button.inline-citation.selected {
+    border-color: Highlight;
+  }
+  .source-list button.selected {
+    outline: 1px solid Highlight;
+  }
+}

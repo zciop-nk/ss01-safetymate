@@ -1,0 +1,37 @@
+/* SafetyMate review workbench additions. All new layout uses the shared tokens. */
+.disclosure-workbench { min-width:0; margin-block: 12px 20px; border:1px solid var(--line); border-radius:var(--radius-panel); background:var(--panel); padding:0 20px; }
+.disclosure-workbench > summary { min-height:52px; display:flex; align-items:center; flex-wrap:nowrap; gap:8px 12px; padding:12px 26px 12px 0; position:relative; cursor:pointer; list-style:none; font-size:15px; font-weight:500; }
+.disclosure-workbench > summary::-webkit-details-marker { display:none; }
+.disclosure-workbench > summary::after { content:""; position:absolute; right:4px; width:8px; height:8px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); }
+.disclosure-workbench[open] > summary::after { transform:rotate(225deg); }
+.disclosure-workbench > summary small { font-size:13px; font-weight:400; color:var(--muted); }
+.disclosure-workbench[open] { padding-bottom:20px; }
+.disclosure-workbench > p { margin:8px 0 16px; }
+.comparison-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start; }
+.comparison-grid > section { min-width:0; }
+.comparison-grid h4,.version-field h4 { font-size:15px; line-height:24px; font-weight:600; margin:0 0 8px; }
+.comparison-picks { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.comparison-picks button { max-width:100%; text-align:start; white-space:normal; overflow-wrap:anywhere; }
+.comparison-picks button[aria-pressed="true"] { color:var(--text); background:var(--selected); border-color:var(--focus); }
+.comparison-document { background:var(--subtle); border-inline-start:2px solid var(--control-line); padding:16px; margin:12px 0; overflow-wrap:anywhere; }
+.comparison-document h5 { margin:0 0 8px; font-size:15px; line-height:24px; font-weight:500; }
+.comparison-document dl { margin:12px 0 0; }
+.comparison-document dl div + div { margin-top:12px; }
+.comparison-document dt,.version-field small { color:var(--muted); font-size:13px; line-height:20px; }
+.comparison-document dd { margin:4px 0 0; font-size:15px; line-height:24px; }
+.comparison-document .markdown { font-size:15px; line-height:25px; }
+.version-field { padding:12px 0; border-top:1px solid var(--line); }
+.version-before,.version-after { min-width:0; padding:12px 16px; background:var(--subtle); border-inline-start:2px solid var(--control-line); }
+.version-after { border-inline-start-color:var(--focus); }
+.version-field p { margin:6px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.comparison-refresh { margin-top:12px; }
+.document-outline { margin:0; border:0; }
+.document-outline ol { margin:8px 0 12px; padding-inline-start:24px; }
+.document-outline li { margin:4px 0; }
+.document-outline button { text-align:start; white-space:normal; min-height:32px; }
+.review-paper .markdown :is(h1,h2,h3) { scroll-margin-top:24px; }
+.pdf-preview-tools { display:grid; gap:8px; margin:12px 0; }
+.source-pdf { width:100%; min-height:380px; height:55dvh; max-height:680px; border:1px solid var(--line); background:var(--panel); }
+.error-diagnostics { margin-top:8px; overflow-wrap:anywhere; }
+.error-diagnostics p { white-space:pre-wrap; }
+@media(max-width:760px) { .disclosure-workbench { padding-inline:12px; } .comparison-grid { grid-template-columns:minmax(0,1fr); gap:12px; } .disclosure-workbench > summary small { display:block; } .comparison-document { padding:12px; } .source-pdf { min-height:240px; height:45dvh; } }
